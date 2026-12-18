@@ -6,16 +6,16 @@ class BaseValidator {
 
     private $errors = [];
     private $rules = [
-        'dataVisita' => ['required' => true],
-        'nome' => ['required' => true, 'max' => 50],
-        'idade' => ['required' => true],
-        'telefone' => ['required' => true],
+        'visit_date' => ['required' => true],
+        'name' => ['required' => true, 'max' => 50],
+        'age' => ['required' => true],
+        'phone' => ['required' => true],
         'email' => ['required' => true],
-        'frequentaIgreja' => ['required' => false, 'max' => 70],
-        'pedidoOracao' => ['required' => false, 'max' => 70],
-        'origem' => ['required' => true],
-        'outroComp' => ['required' => false, 'max' => 50],
-        'redesSociaisComp' => ['required' => false, 'max' => 50],
+        'attends_church' => ['required' => false, 'max' => 70],
+        'prayer_request' => ['required' => false, 'max' => 70],
+        'referral_source' => ['required' => true],
+        'referral_source_other' => ['required' => false, 'max' => 50],
+        'referral_source_social_media' => ['required' => false, 'max' => 50],
     ];
 
     public function sanitizeField(array $data, string $field)

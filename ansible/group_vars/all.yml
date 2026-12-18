@@ -1,0 +1,19 @@
+---
+# Instace
+instance_user: "{{ lookup('ansible.builtin.env', 'INSTANCE_USER') }}"
+host: "{{ lookup('ansible.builtin.env', 'HOST') }}"
+
+# Docker
+docker_image: ghcr.io/mafpbiaggi/cadastra-visitante:v2.0.0
+primary_network: "{{ lookup('ansible.builtin.env', 'PRIMARY_NETWORK') }}"
+secondary_network: "{{ lookup('ansible.builtin.env', 'SECONDARY_NETWORK') }}"
+app_path: "{{ lookup('ansible.builtin.env', 'APP_PATH') }}"
+
+# .env template
+db_host: "{{ lookup('ansible.builtin.env', 'DB_HOST') }}"
+db_port: "{{ lookup('ansible.builtin.env', 'DB_PORT') }}"
+db_database: "{{ lookup('ansible.builtin.env', 'DB_DATABASE') }}"
+db_username: "{{ lookup('ansible.builtin.env', 'DB_USERNAME') }}"
+db_password: "{{ lookup('ansible.builtin.env', 'DB_PASSWORD') }}"
+
+port_mapping: "{{ lookup('ansible.builtin.env', 'PORT_MAPPING') }}"

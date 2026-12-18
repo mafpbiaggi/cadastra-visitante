@@ -19,7 +19,7 @@ function toggleField(triggerSelector, valuesEnable, targetSelector, disabledValu
     }
 }
 
-$('input[name="origem"]').on('change', function () {
-    toggleField('#outro', true, '#outroComp', '');
-    toggleField('#redesSociais', true, '#redesSociaisComp', '');
+$('input[name="referral_source"]').on('change', function () {
+    toggleField('#other', true, '#referral_source_other', '');
+    toggleField('#social_media', true, '#referral_source_social_media', '');
 });
