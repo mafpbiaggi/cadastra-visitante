@@ -58,9 +58,11 @@ jobs:
         run: |
           printf '%s\n' \
               'IMAGE_NAME=${IMAGE}' \
-              'DB_HOST=sgi_db' \
+              'PRIMARY_NETWORK=prim_net' \
+              'SECONDARY_NETWORK=sec_net' \
+              'DB_HOST=test_db' \
               'DB_PORT=3306' \
-              'DB_DATABASE=sgi_test' \
+              'DB_DATABASE=test_db' \
               'DB_USERNAME=test' \
               'DB_PASSWORD=test' \
               'PORT_MAPPING=80' > docker/.env
