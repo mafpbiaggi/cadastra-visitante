@@ -53,23 +53,23 @@
                 <form method="POST" id="form">
                     <?php echo App\Security\CsrfToken::getHiddenField(); ?>
                     <div class="box form-group">
-                        <label for="dataVisita">Quando você nos visitou? <span class="required">*</span></label>
-                        <input class="form-control" name="dataVisita" id="dataVisita" type="date" required>
+                        <label for="visit_date">Quando você nos visitou? <span class="required">*</span></label>
+                        <input class="form-control" name="visit_date" id="visit_date" type="date" required>
                     </div>
 
                     <div class="box form-group">
-                        <label for="nome">Qual é o seu nome? <span class="required">*</span></label>
-                        <input class="form-control" name="nome" id="nome" maxlength="50" type="text" required>
+                        <label for="name">Qual é o seu nome? <span class="required">*</span></label>
+                        <input class="form-control" name="name" id="name" maxlength="50" type="text" required>
                     </div>
 
                     <div class="box form-group">
-                        <label for="idade">Quantos anos você tem? <span class="required">*</span></label>
-                        <input class="form-control" name="idade" id="idade" maxlength="2" placeholder="Somente números" type="text" required>
+                        <label for="age">Quantos anos você tem? <span class="required">*</span></label>
+                        <input class="form-control" name="age" id="age" maxlength="2" placeholder="Somente números" type="text" required>
                     </div>
 
                     <div class="box form-group">
-                        <label for="telefone">Pode nos informar o seu número? <span class="required">*</span></label>
-                        <input class="form-control" name="telefone" id="telefone" type="text" oninput="mask(this, 'CEL')" maxlength="15" placeholder="Somente números com DDD (XX)" required>
+                        <label for="phone">Pode nos informar o seu número? <span class="required">*</span></label>
+                        <input class="form-control" name="phone" id="phone" type="text" oninput="mask(this, 'CEL')" maxlength="15" placeholder="Somente números com DDD (XX)" required>
                     </div>
 
                     <div class="box form-group">
@@ -78,48 +78,48 @@
                     </div>
 
                     <div class="box form-group">
-                        <label for="frequentaIgreja">Você frequenta alguma igreja? Se sim, qual?</label>
-                        <input class="form-control" name="frequentaIgreja" id="frequentaIgreja" maxlength="70" type="text">
+                        <label for="attends_church">Você frequenta alguma igreja? Se sim, qual?</label>
+                        <input class="form-control" name="attends_church" id="attends_church" maxlength="70" type="text">
                     </div>
 
                     <div class="box form-group">
-                        <label for="pedidoOracao">Gostaríamos de orar por você. Há algum pedido especial?</label>
-                        <input class="form-control" name="pedidoOracao" id="pedidoOracao" maxlength="70" type="text">
+                        <label for="prayer_request">Gostaríamos de orar por você. Há algum pedido especial?</label>
+                        <input class="form-control" name="prayer_request" id="prayer_request" maxlength="70" type="text">
                     </div>
 
                     <fieldset class="box form-group">
                         <legend class="form-legend">Como você ficou sabendo de nós? <span class="required">*</span></legend>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="origem" id="indicacao" value="indicacao" required>
-                            <label class="form-check-label" for="indicacao">Indicação</label>
+                            <input class="form-check-input" type="radio" name="referral_source" id="referral" value=1 required>
+                            <label class="form-check-label" for="referral">Indicação</label>
                         </div>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="origem" id="convite" value="convite">
-                            <label class="form-check-label" for="convite">Convite</label>
+                            <input class="form-check-input" type="radio" name="referral_source" id="invitation" value=2>
+                            <label class="form-check-label" for="invitation">Convite</label>
                         </div>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="origem" id="moroPerto" value="moro_Perto">
-                            <label class="form-check-label" for="moroPerto">Moro perto</label>
+                            <input class="form-check-input" type="radio" name="referral_source" id="lives_near_by" value=3>
+                            <label class="form-check-label" for="lives_near_by">Moro perto</label>
                         </div>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="origem" id="redesSociais" value="redes_Sociais">
+                            <input class="form-check-input" type="radio" name="referral_source" id="social_media" value=4>
                             <div class="d-flex">
-                                <label class="form-check-label" for="redesSociais">Redes sociais</label>
+                                <label class="form-check-label" for="referral_source_social_media">Redes sociais</label>
                                 <div class="col-lg-10 ms-auto">
-                                    <input class="form-control form-control-sm" name="redesSociaisComp" id="redesSociaisComp" type="text" placeholder="Youtube, Instagram (Principal ou Jovens)" maxlength="50" disabled="disabled">
+                                    <input class="form-control form-control-sm" name="referral_source_social_media" id="referral_source_social_media" type="text" placeholder="Youtube, Instagram (Principal ou Jovens)" maxlength="50" disabled="disabled">
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="origem" id="outro" value="outro">
+                            <input class="form-check-input" type="radio" name="referral_source" id="other" value=5>
                             <div class="d-flex">
-                                <label class="form-check-label" for="outro">Outro</label>
+                                <label class="form-check-label" for="referral_source_other">Outro</label>
                                 <div class="col-lg-10 ms-auto">
-                                    <input class="form-control form-control-sm" name="outroComp" id="outroComp" type="text" maxlength="50" disabled="disabled">
+                                    <input class="form-control form-control-sm" name="referral_source_other" id="referral_source_other" type="text" maxlength="50" disabled="disabled">
                                 </div>
                             </div>
                         </div>
@@ -145,7 +145,7 @@
     <footer class="footer text-center mt-3">
         <span>
             <i class="fa-brands fa-instagram"></i><a href="https://www.instagram.com/ipvilaprudente/" target="_blank"> ipvilaprudente</a> |
-            <i class="fa-brands fa-instagram"></i><a href="https://www.instagram.com/ipjovens/" target="_blank"> ipjovens</a>
+            <i class="fa-brands fa-instagram"></i><a href="https://www.instagram.com/ipjovens/" target="_blank"> ipjovens</a> |
         </span>
     </footer>
 
