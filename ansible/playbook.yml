@@ -1,5 +1,5 @@
 ---
-- name: Sgi_production
-  hosts: sgi_production
+- name: Web_production
+  hosts: web_production
   roles:
     - deploy
