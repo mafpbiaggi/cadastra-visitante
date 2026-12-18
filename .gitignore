@@ -1,7 +1,7 @@
 # Arquivos de variáveis de ambiente
-/.env
-/docker/.env
+.env
+ansible/.env
+docker/.env
 
 # Composer /vendor
-/vendor/
-
+vendor/

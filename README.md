@@ -1,12 +1,14 @@
 # Cadastra Visitante
 
-[![Docker build environment](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/docker-build.yml/badge.svg)](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/docker-build.yml)
+[![Full CI/CD](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/push_main.yml/badge.svg?branch=main)](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/push_main.yml)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-blue)](https://github.com/mafpbiaggi/cadastra-visitante/releases/tag/v2.0.0)
+[![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.0-orange)](https://github.com/mafpbiaggi/cadastra-visitante/pkgs/container/cadastra-visitante)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mafpbiaggi_cadastra-visitante&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=mafpbiaggi_cadastra-visitante)
 
 Aplicação web para cadastro de visitantes a um estabelecimento. Desenvolvida como complemento a um sistema externo,
 utilizando o banco de dados desse sistema para persistência dos dados.
 
-> **Atenção:** esta aplicação não gerencia o banco de dados. Ela espera que a tabela `visitantes`
+> **Atenção:** esta aplicação não gerencia o banco de dados. Ela espera que a tabela `visitors`
 > já exista com a estrutura correta. Caso queira executá-la de forma independente,
 > será necessário criar o banco de dados e a tabela manualmente.
 > Consulte a seção [Uso independente](#uso-independente) para mais detalhes.
@@ -20,24 +22,17 @@ utilizando o banco de dados desse sistema para persistência dos dados.
 
 ```
 cadastra-visitante/
-├── docker/                   # Configurações Docker
-│   ├── .env.example          # Modelo de variáveis de ambiente
+├── .github/                 # Workflows e configurações de CI/CD do GitHub
+├── ansible/                 # Automatização do deploy
+├── build/                   # Código da aplicação
+├── docker/                  # Configurações Docker
+│   ├── .env.example         # Modelo de variáveis de ambiente
 │   ├── Dockerfile
 │   └── docker-compose.yaml
-├── public/                   # Ponto de entrada da aplicação
-│   └── index.php
-├── resources/
-│   └── views/                # Templates HTML
-├── src/
-│   ├── Config/               # Bootstrap, Database, Router e Routes
-│   ├── Controllers/          # Controllers da aplicação
-│   ├── Models/               # Modelos de acesso ao banco
-│   ├── Security/             # CSRF e Rate Limiting
-│   └── Validator/            # Validação e sanitização de dados
-├── composer.json
-├── composer.lock
+├── tests/                   # Scripts auxiliares para testes de ambiente e saúde
 ├── LICENSE
-└── README.md
+├── CHANGELOG.md             # Histórico de mudanças do projeto
+└── README.md                # Documentação principal do repositório
 ```
 
 ## Instalação
@@ -58,31 +53,33 @@ cp docker/.env.example docker/.env
 Edite o arquivo `docker/.env` com os valores do seu ambiente:
 
 ```env
+# Imagem Docker
+IMAGE_NAME=
+NETWORK=
+
 # Banco de dados
 DB_HOST=
-DB_DATABASE=
-DB_USER=
-DB_PASS=
 DB_PORT=
-
-# Caminho absoluto para a raiz do projeto
-ROOT_DIR=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
 
 # Porta que a aplicação vai expor
 PORT_MAPPING=
 ```
 
-**3. Suba o container:**
+**3. Crie a imagem:**
 
 ```bash
 cd docker
-docker compose up -d --build
+docker built -t cadastra-visitante:<tag> -f Dockerfile ../build
 ```
 
-**4. Instale as dependências:**
+**4. Execute o container:**
 
 ```bash
-docker exec -it app_cadastra_visitante composer install
+cd docker
+docker compose up -d
 ```
 
 A aplicação estará disponível em `http://localhost:{PORT_MAPPING}`.
@@ -90,30 +87,25 @@ A aplicação estará disponível em `http://localhost:{PORT_MAPPING}`.
 ## Uso independente
 
 Se você não possui o sistema externo e deseja executar a aplicação de forma independente,
-crie o banco de dados e a tabela `visitantes` com a seguinte estrutura:
+crie o banco de dados e a tabela `visitors` com a seguinte estrutura:
 
 ```sql
-CREATE TABLE visitantes (
-    id               INT AUTO_INCREMENT PRIMARY KEY,
-    dataVisita       DATE NOT NULL,
-    nome             VARCHAR(50) NOT NULL,
-    idade            INT NOT NULL,
-    email            VARCHAR(255) NOT NULL,
-    telefone         VARCHAR(20) NOT NULL,
-    frequentaIgreja  VARCHAR(70),
-    pedidoOracao     VARCHAR(70),
-    origem           VARCHAR(100) NOT NULL,
-    outroComp        VARCHAR(50),
-    redesSociaisComp VARCHAR(50),
-    created          DATETIME NOT NULL,
-    modified         DATETIME NOT NULL
+CREATE TABLE visitors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    visit_date DATE NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    age INT NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    attends_church VARCHAR(70),
+    prayer_request VARCHAR(70),
+    referral_source VARCHAR(100) NOT NULL,
+    referral_source_other VARCHAR(50),
+    referral_source_social_media VARCHAR(50),
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
 );
 ```
-
-> **Observação:** os campos `user_id` e `church_id` fazem parte do schema do sistema externo e
-> foram omitidos neste exemplo.
-> Caso opte por removê-los, será necessário também ajustar a query de inserção em `src/Models/VisitanteModel.php`,
-> removendo esses campos e seus respectivos valores.
 
 ## Dados do Desenvolvedor
 
