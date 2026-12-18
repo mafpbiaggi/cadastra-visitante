@@ -55,7 +55,8 @@ Edite o arquivo `docker/.env` com os valores do seu ambiente:
 ```env
 # Imagem Docker
 IMAGE_NAME=
-NETWORK=
+PRIMARY_NETWORK=
+SECONDARY_NETWORK=
 
 # Banco de dados
 DB_HOST=
@@ -67,6 +68,7 @@ DB_PASSWORD=
 # Porta que a aplicação vai expor
 PORT_MAPPING=
 ```
+> Esse projeto usa duas redes por uma necessidade específica. Caso não precise disso, altere as variáveis de ambiente e arquivo docker-compose.yml.
 
 **3. Crie a imagem:**
 

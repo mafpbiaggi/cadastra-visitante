@@ -5,7 +5,8 @@ host: "{{ lookup('ansible.builtin.env', 'HOST') }}"
 
 # Docker
 docker_image: ghcr.io/mafpbiaggi/cadastra-visitante:v2.0.0
-network: "{{ lookup('ansible.builtin.env', 'NETWORK') }}"
+primary_network: "{{ lookup('ansible.builtin.env', 'PRIMARY_NETWORK') }}"
+secondary_network: "{{ lookup('ansible.builtin.env', 'SECONDARY_NETWORK') }}"
 app_path: "{{ lookup('ansible.builtin.env', 'APP_PATH') }}"
 
 # .env template

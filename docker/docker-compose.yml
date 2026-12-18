@@ -14,8 +14,11 @@ services:
       start_period: 30s
     restart: unless-stopped
     networks:
-      - cadastra_visitante
+      - primary
+      - secondary
 
 networks:
-  cadastra_visitante:
-    name: ${NETWORK}
+  primary:
+    name: ${PRIMARY_NETWORK}
+  secondary:
+    name: ${SECONDARY_NETWORK}
