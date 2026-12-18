@@ -1,20 +1,21 @@
-networks:
-  cadastra_visitante:
-    name: cadastra_visitante
-
 services:
-   app_cadastra_visitante:
-    image: cadastra-visitante-app:1.0
-    build:
-      context: ${BUILD_CONTEXT}
-      dockerfile: Dockerfile
-    container_name: app_cadastra_visitante
+   cadastra_visitante_app:
+    image: ${IMAGE_NAME}
+    container_name: cadastra_visitante_app
     env_file:
       - .env
-    volumes:
-      - ${ROOT_DIR}:/var/www/html
     ports:
       - "${PORT_MAPPING}:80"
-    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
     networks:
       - cadastra_visitante
+
+networks:
+  cadastra_visitante:
+    name: ${NETWORK}
