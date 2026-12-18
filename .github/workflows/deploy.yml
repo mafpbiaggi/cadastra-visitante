@@ -59,13 +59,15 @@ jobs:
         env:
           HOST: ${{ inputs.instance_public_ip }}
           INSTANCE_USER: ${{ secrets.INSTANCE_USER }}
+          APP_PATH: ${{ secrets.APP_PATH}}
           DB_HOST: ${{ secrets.DB_HOST }}
           DB_PORT: ${{ secrets.DB_PORT }}
           DB_DATABASE: ${{ secrets.DB_DATABASE }}
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           PORT_MAPPING: ${{ secrets.PORT_MAPPING }}
-          NETWORK: ${{ secrets.NETWORK }}
+          PRIMARY_NETWORK: ${{ secrets.PRIMARY_NETWORK }}
+          SECONDARY_NETWORK: ${{ secrets.SECONDARY_NETWORK }}
         run: |
           ansible-playbook playbook.yml \
             -i hosts.yml \
