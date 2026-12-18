@@ -85,13 +85,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
 
-      - name: Validate up endpoint post deploy
+      - name: Validate endpoint post deploy
         env:
           DOMAIN: ${{ inputs.test_domain }}
         run: bash validate_endpoint.sh 443 "https://$DOMAIN/"
-
-      - name: Validate login endopint post deploy
-        env:
-          DOMAIN: ${{ inputs.test_domain }}
-        run: bash validate_endpoint.sh 443 "https://$DOMAIN/"
-
