@@ -71,11 +71,11 @@ jobs:
         run: docker compose -f docker/docker-compose.yml up -d
 
       - name: Wait for application container
-        run: bash tests/wait_container.sh ${{ github.event.repository.name }}_app
+        run: bash tests/wait_container.sh cadastra_visitante_app
 
       - name: Validate application health
         run: bash tests/validate_endpoint.sh
 
       - name: Clean up temporary resources
         if: always()
-        run: docker rm -f ${{ github.event.repository.name }}_app || true
+        run: docker rm -f cadastra_visitante_app || true
