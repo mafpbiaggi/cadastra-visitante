@@ -18,8 +18,8 @@ class VisitanteModel {
         try {
 
             $stmt = $this->conn->prepare("INSERT INTO visitors (visit_date, name, age, email, phone, attends_church,
-                                    prayer_request, referral_source, referral_source_other, referral_source_social_media, created_at, updated_at) VALUES (:visit_date, :name, :age, :email,
-                                    :phone, :attends_church, :prayer_request, :referral_source, :referral_source_other, :referral_source_social_media, NOW(), NOW())");
+                                    prayer_request, referral_source, referral_source_other, referral_source_social_media, record_source, created_at, updated_at) VALUES (:visit_date, :name, :age, :email,
+                                    :phone, :attends_church, :prayer_request, :referral_source, :referral_source_other, :referral_source_social_media, 2, NOW(), NOW())");
             
             $stmt->bindValue(':visit_date', $data['visit_date']);
             $stmt->bindValue(':name', $data['name']);
