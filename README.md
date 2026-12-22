@@ -1,8 +1,8 @@
 # Cadastra Visitante
 
 [![Full CI/CD](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/push_main.yml/badge.svg?branch=main)](https://github.com/mafpbiaggi/cadastra-visitante/actions/workflows/push_main.yml)
-[![Release](https://img.shields.io/badge/Release-v2.0.0-blue)](https://github.com/mafpbiaggi/cadastra-visitante/releases/tag/v2.0.0)
-[![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.0-orange)](https://github.com/mafpbiaggi/cadastra-visitante/pkgs/container/cadastra-visitante)
+[![Release](https://img.shields.io/badge/Release-v2.0.1-blue)](https://github.com/mafpbiaggi/cadastra-visitante/releases/tag/v2.0.1)
+[![Imagem Docker](https://img.shields.io/badge/Imagem%20Docker-v2.0.1-orange)](https://github.com/mafpbiaggi/cadastra-visitante/pkgs/container/cadastra-visitante)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=mafpbiaggi_cadastra-visitante&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=mafpbiaggi_cadastra-visitante)
 
 Aplicação web para cadastro de visitantes a um estabelecimento. Desenvolvida como complemento a um sistema externo,
@@ -104,6 +104,7 @@ CREATE TABLE visitors (
     referral_source VARCHAR(100) NOT NULL,
     referral_source_other VARCHAR(50),
     referral_source_social_media VARCHAR(50),
+    record_source INT,
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL
 );
